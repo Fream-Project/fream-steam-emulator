@@ -1,0 +1,12 @@
+gbe_fork (https://github.com/Detanup01/gbe_fork), LGPL-3.0
+base commit:            bd4d990ec5e569372c6f58a80638689537f0dafc (branch dev)
+deps commit (tarballs): 9ed52894f85943758c776cc4394be8b921e8d354 (branch third-party/deps/common)
+
+Fream changes (diff this folder against the base commit to see them all):
+- dll/fream_bridge.cpp, dll/dll/fream_bridge.h: Fream game bridge protocol 1 (game invites), active when the
+  execution plan sets FREAM_BRIDGE={FREAM_BRIDGE}. Players = Fream numeric ids (= the Steam ids from
+  {USER_NUMID}), join token = {"lobby": "<steam lobby id>", "connect": "<connect string>"}.
+- dll/steam_friends.cpp, dll/steam_matchmaking.cpp: invite dialogs / sent / received invites over the bridge,
+  join commands from Fream, friends reported as ComeOnline / GoneOffline.
+- sdk/steam/*.h, dll/dll/*.h, dll/dll.cpp, dll/flat.cpp: MinGW ABI fixes (STEAM_STRUCT_RETURN_VIRTUAL and the
+  MSVC vtable order of overloads, fream/msvc_overload_order.py).
